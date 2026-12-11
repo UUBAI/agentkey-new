@@ -318,7 +318,7 @@ Console 页的几个关键断点：
 - **链 logo**（`assets/console/chains/`）
   - 页面实际使用的是 `tron.svg`、`ethereum.svg`、`bnb-chain-round.svg`、`solana.svg`、`polygon.svg`。
   - 图形来自 cryptocurrency-icons 0.18.1 和 Simple Icons 16.40.0，均为 CC0-1.0。
-  - `solana.svg`、`polygon.svg`、`bnb-chain-round.svg` 是把官方图形放在官方色圆底上合成的。这三个合成文件的来源说明在 `来源.md` 里还没有单独列出，**待补记**。
+  - `solana.svg`、`polygon.svg`、`bnb-chain-round.svg` 是把 Simple Icons 的图形放在圆底上合成的，来源见 `assets/console/chains/来源.md`；圆底颜色是否与各链官方色一致，**待确认**。
   - 商标归各自所有者。
 - **平台 logo**（`assets/platforms/`）：Simple Icons 16.40.0，CC0。只用于表示“在这个平台分享”，不改形状和比例。
 - **图标**（`assets/icons/`）：Lucide（ISC 许可）。页面里以内联 `<symbol>` 使用。**上线时请在 credits 里保留 Lucide 的版权声明。**
@@ -330,13 +330,10 @@ Console 页的几个关键断点：
 
 ## 9. 没被引用的文件
 
-这些文件不影响页面，没有删，交给前端决定要不要带进正式工程：
+这些文件不影响页面，留着是因为它们是页面里内联图标的源文件，交给前端决定要不要带进正式工程：
 
 | 文件 | 情况 |
 |---|---|
-| `assets/img/console-referrals.png` | 旧版漏斗截图，已不再使用 |
-| `assets/console/chains/binance-source.svg`、`bnb-chain.svg`、`polygon-si-mono.svg`、`solana-cc.svg`、`solana-si-mono.svg` | 链 logo 的中间版本或源文件 |
-| `assets/logos/amazon.png`、`crunchbase.png`、`crypto-market-data.png`、`exa.png`、`jina.png`、`linkedin.png`、`perplexity.png`、`tiktok.png`、`x.png`、`yahoo-finance.png`、`youtube.png` | 早期动画用过的数据源 logo，现已不用 |
 | `assets/icons/*.svg`、`assets/platforms/discord.svg`、`substack.svg`、`youtube.svg` | 图标源文件，页面里已内联，没有直接引用这些文件 |
 
-漏斗删除后，CSS 里残留的 `.funnel*` 样式和旧链接条 `.link-bar` / `.lb-*` 样式都已经清掉。
+旧版漏斗截图、链 logo 的中间版本、早期动画用过的数据源 logo 已经删除。漏斗删除后，CSS 里残留的 `.funnel*` 样式和旧链接条 `.link-bar` / `.lb-*` 样式也都已经清掉。
