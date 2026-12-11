@@ -1,0 +1,202 @@
+/* AgentKey site shell — nav, rails, footer, buttons, reveal, odometer.
+   Inherited from home/version-2 and pricing (FRONTEND-RULES.md "Shared Shell").
+   Light only: the live site has no dark theme. */
+
+@import url("../fonts/geist-local.css");
+
+:root{
+  color-scheme:light;
+  --ink:#26202F;
+  --muted:#6B7280;
+  --muted-2:#9CA3AF;
+  --line:#E6E6E6;
+  --hair:rgba(0,0,0,.08);
+  --brand:#1F7480;
+  --brand-hover:#1a6370;
+  --cyan:#23BDD0;
+  --pink:#FCF3F6;
+  --soft:#FAFAFA;
+  --warm:#faf9f6;
+  --paper:#ffffff;
+  --mono:"Geist Mono",SFMono-Regular,Consolas,monospace;
+  --pad-x:126px;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  min-width:320px;
+  font-family:"Geist",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--soft);
+  -webkit-font-smoothing:antialiased;
+  font-synthesis:none;
+  overflow-x:clip;
+}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font-family:inherit;color:inherit}
+img,svg{max-width:100%;height:auto}
+::selection{background:rgba(35,189,208,.22)}
+
+/* Scrollbars: no track, quiet thumb */
+html{scrollbar-width:thin;scrollbar-color:transparent transparent}
+html.is-scrolling{scrollbar-color:rgba(38,32,47,.28) transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:transparent;border-radius:8px}
+html.is-scrolling ::-webkit-scrollbar-thumb{background:rgba(38,32,47,.28)}
+
+/* ── Rails (global safe area) ───────────────────────── */
+.rail{position:fixed;inset:0;z-index:999;display:flex;justify-content:center;padding:0 80px;pointer-events:none}
+.rail-inner{flex:1;max-width:1280px;border-left:1px solid var(--hair);border-right:1px solid var(--hair)}
+
+/* ── Navigation ─────────────────────────────────────── */
+.nav-outer{
+  position:sticky;top:0;z-index:100;width:100%;
+  background:rgba(250,250,250,.92);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+.nav-inner{
+  max-width:1440px;height:72px;margin:0 auto;padding:0 var(--pad-x);
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:24px;
+}
+.nav-logo{justify-self:start;display:flex;align-items:center;gap:9px;color:var(--ink)}
+.nav-logo svg{flex-shrink:0}
+.nav-logo-name{font-weight:600;font-size:17px;line-height:22px;letter-spacing:-.03em}
+.nav-links{justify-self:center;display:flex;align-items:center;gap:32px}
+.nav-link{font-weight:500;font-size:14px;line-height:18px;color:var(--muted);transition:color .2s ease;white-space:nowrap}
+.nav-link:hover,.nav-link.active{color:var(--brand)}
+.nav-link.active{font-weight:600}
+.nav-actions{justify-self:end;display:flex;align-items:center;gap:12px;flex-shrink:0}
+/* Language selector: copied from pricing/integrations. English only, no translation. */
+.nav-lang-wrap{display:flex;align-items:center;flex-shrink:0}
+.nav-lang-select{max-width:160px;padding:8px 30px 8px 16px;font:inherit;font-size:14px;font-weight:600;line-height:18px;color:#6B7280;border:1px solid #E6E6E6;border-radius:100px;appearance:none;-webkit-appearance:none;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7280' d='M2 4l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;cursor:pointer}
+.nav-lang-select:hover{color:#207480;border-color:#207480}
+.nav-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px 22px;border-radius:100px;background:var(--brand);
+  font-weight:600;font-size:14px;line-height:18px;color:#fff;white-space:nowrap;
+  transition:background .2s ease,transform .15s ease;
+}
+.nav-cta:hover{background:var(--brand-hover);transform:scale(1.03)}
+
+/* ── Buttons ────────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;width:fit-content;
+  height:50px;padding:0 36px;border:0;border-radius:999px;cursor:pointer;
+  font-size:15px;line-height:18px;font-weight:600;white-space:nowrap;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-hover)}
+.btn .arrow{display:inline-block;width:16px;height:16px;flex-shrink:0;transition:transform .25s var(--ease-out)}
+.inline-arrow{display:inline-block;width:14px;height:14px;vertical-align:-2px}
+.btn:hover .arrow{transform:translateX(3px)}
+.btn .arrow.down{transform:none}
+.btn:hover .arrow.down{transform:translateY(2px)}
+.btn-ghost{background:transparent;color:var(--ink);padding:0 6px}
+.btn-ghost:hover{color:var(--brand)}
+:where(a,button,input,textarea,select,[tabindex]):focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:6px}
+.btn:focus-visible{border-radius:999px}
+
+/* ── Section scaffolding ───────────────────────────── */
+.section{position:relative}
+.section-inner{width:min(1440px,100%);margin:0 auto;padding-left:var(--pad-x);padding-right:var(--pad-x)}
+/* Divider that meets the rails exactly, never past them */
+.section.has-divider::after{
+  content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:min(1280px,calc(100% - 160px));height:1px;background:var(--hair);
+}
+.h2{font-size:40px;line-height:44px;font-weight:600;letter-spacing:-1.2px;color:var(--ink);text-wrap:balance}
+.lead{font-size:17px;line-height:1.65;color:var(--muted);text-wrap:pretty}
+
+/* ── Footer (from pricing/home) ─────────────────────── */
+.footer{width:100%;background:#26202F}
+.footer-wrap{position:relative;max-width:1440px;display:flex;align-items:center;justify-content:space-between;margin:0 auto;padding:44px var(--pad-x)}
+.footer-logo{display:flex;align-items:center;gap:9px}
+.footer-name{font-weight:600;font-size:14px;line-height:18px;letter-spacing:-.02em;color:#fff}
+.footer-copy{font-size:11px;line-height:14px;letter-spacing:.04em;color:var(--muted-2)}
+.footer-icons{display:flex;align-items:center;gap:8px}
+.footer-icon{width:32px;height:32px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(235,241,242,.05);transition:background .15s ease}
+a.footer-icon:hover{background:rgba(235,241,242,.12)}
+a.footer-icon:hover svg path{stroke:#EBF1F2}
+.footer-badge{display:inline-flex;align-items:center;margin-left:4px;transition:opacity .15s ease}
+.footer-badge:hover{opacity:.85}
+.footer-badge img{display:block;width:auto;height:32px}
+.footer-links{position:absolute;left:499px;top:52px;display:flex;gap:28px}
+.footer-link{font-weight:500;font-size:12px;line-height:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted-2);transition:color .15s ease}
+a.footer-link:hover{color:#EBF1F2}
+
+/* ── Reveal on scroll (Monid-style band reveal) ─────── */
+@media (prefers-reduced-motion:no-preference){
+  .js [data-reveal]{opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease-out) var(--d,0s),transform .5s var(--ease-out) var(--d,0s)}
+  .js [data-reveal].is-in{opacity:1;transform:none}
+  .js [data-reveal].no-anim{transition:none!important}
+}
+
+/* ── Odometer (Sintra-style digit reels, CSS only) ──── */
+.odo{display:inline-flex;align-items:baseline;white-space:nowrap;font-variant-numeric:tabular-nums}
+.odo-win{display:inline-block;height:1em;line-height:1;overflow:hidden;vertical-align:baseline;position:relative;
+  /* room for the glyph past its tightened advance (negative letter-spacing), given back so spacing is unchanged */
+  padding-inline-end:.08em;margin-inline-end:-.08em}
+.odo-reel{display:flex;flex-direction:column;transition:transform .7s var(--ease-out);transition-delay:var(--od,0ms);will-change:transform}
+.odo-reel::before{content:"0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";display:block;white-space:pre;line-height:1;text-align:center}
+.odo-win,.odo-static{-webkit-user-select:none;user-select:none}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.dot.is-off::after{animation-play-state:paused!important}
+/* Text rag: avoid one-word last lines (P2-10) */
+/* Line breaking: no single-word last lines. Headings balance; everything else wraps "pretty". */
+body{text-wrap-style:pretty}
+h1,h2,h3,.g-title,.g-sub,.stair-sub,.stair-name{text-wrap-style:balance}
+.odo-static{display:inline-block;line-height:1}
+@media (prefers-reduced-motion:reduce){.odo-reel{transition:none}}
+
+/* ── Responsive shell ───────────────────────────────── */
+@media (min-width:1051px) and (max-width:1408px){
+  .footer-wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:24px}
+  .footer-logo{grid-column:1;grid-row:1}
+  .footer-links{position:static;grid-column:2;grid-row:1;justify-self:center;justify-content:center;flex-wrap:nowrap;gap:clamp(18px,1.9vw,28px);min-width:0}
+  .footer-icons{grid-column:3;grid-row:1;justify-self:end}
+}
+/* Safe area follows home: 126px from 769 to 1440, rails at 80px. Nav goes two rows at 769–1120 like pricing. */
+@media (min-width:769px) and (max-width:1120px){
+  .nav-inner{grid-template-columns:1fr auto;grid-template-rows:auto auto;height:auto;min-height:56px;padding-top:10px;padding-bottom:10px;column-gap:12px;row-gap:10px}
+  .nav-logo{grid-column:1;grid-row:1}
+  .nav-actions{grid-column:2;grid-row:1}
+  .nav-links{grid-column:1/-1;grid-row:2;justify-self:stretch;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;gap:18px;padding:2px 0 6px;scrollbar-width:none}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-link{flex-shrink:0;font-size:13px}
+  .nav-lang-select{font-size:12px;padding:7px 26px 7px 12px;max-width:132px}
+  .nav-cta{padding:8px 14px;font-size:13px}
+}
+@media (min-width:769px) and (max-width:1050px){
+  .footer-wrap{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:20px;padding-top:36px;padding-bottom:36px}
+  .footer-logo{order:1}
+  .footer-links{position:static;order:2;justify-content:flex-start;gap:10px 22px;flex-wrap:wrap}
+  .footer-icons{order:3;justify-content:flex-start;flex-wrap:wrap;gap:8px}
+}
+@media (max-width:768px){
+  :root{--pad-x:16px}
+  .rail{display:none}
+  .section.has-divider::after{width:calc(100% - 32px)}
+  .nav-inner{grid-template-columns:1fr auto;grid-template-rows:auto auto;height:auto;min-height:56px;padding:10px 16px;column-gap:12px;row-gap:10px}
+  .nav-logo{grid-column:1;grid-row:1}
+  .nav-actions{grid-column:2;grid-row:1}
+  .nav-links{grid-column:1/-1;grid-row:2;justify-self:stretch;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;gap:18px;padding:2px 0 6px;scrollbar-width:none}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-link{flex-shrink:0;font-size:13px}
+  .nav-lang-select{font-size:12px;padding:7px 26px 7px 12px;max-width:132px}
+  .nav-cta{height:34px;min-height:34px;padding:0 14px;font-size:13px}
+  .footer-wrap{flex-direction:column;align-items:flex-start;gap:20px;padding:32px 16px}
+  .footer-links{position:static;flex-wrap:wrap;gap:10px 22px}
+  .footer-icons{flex-wrap:wrap;justify-content:flex-start}
+  .h2{font-size:34px;line-height:1.12;letter-spacing:-.03em}
+  .lead{font-size:15px}
+}
+@media (max-width:480px){
+  .footer-wrap{padding:24px 16px}
+  .h2{font-size:30px}
+}

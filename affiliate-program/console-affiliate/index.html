@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Affiliate · AgentKey Console</title>
+<link rel="icon" href="../assets/site/favicon.ico" type="image/x-icon"/>
+<link rel="stylesheet" href="../assets/css/console.css"/>
+<link rel="stylesheet" href="../assets/css/console-affiliate.css"/>
+</head>
+<body data-state="active">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></g></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></g></symbol>
+<symbol id="i-trending-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></g></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></g></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></g></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g></symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></g></symbol>
+<symbol id="ak-mark" viewBox="0 0 291 417">
+    <path d="M198.977 166.759L198.974 166.761L290.492 219.6V280.422L172.637 212.378V331.984H223.199V383.009H172.637V416.977H119.963V212.379L0.245 281.499L0 281.074V220.816L93.625 166.761L93.624 166.76L146.302 136.347L198.977 166.759Z"/>
+    <path d="M119.963 121.145V121.14L132.302 128.264L79.624 158.677L0 112.706V52.449L0.245 52.025L119.963 121.145Z"/>
+    <path d="M290.492 113.924L212.977 158.676L160.301 128.264L172.637 121.142V121.145L290.492 53.102V113.924Z"/>
+    <path d="M172.637 104.977L146.302 120.182L119.963 104.975V28.069L172.637 0V104.977Z"/>
+  </symbol>
+<symbol id="p-youtube" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#fff"/></symbol>
+<symbol id="p-x" viewBox="0 0 24 24"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" fill="currentColor"/></symbol>
+<symbol id="p-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" fill="currentColor"/></symbol>
+
+<symbol id="p-substack" viewBox="0 0 24 24"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z" fill="#FF6719"/></symbol>
+<symbol id="p-discord" viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z" fill="#5865F2"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></g></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></g></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></g></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></g></symbol>
+</svg>
+<div class="app-shell">
+
+  <!-- Sidebar: same as console/dashboard.html, with "Affiliate" added after Credits (replaces Invite to Earn). -->
+  <aside class="sidebar" aria-label="Primary navigation">
+    <div class="brand">
+      <img class="brand-mark" src="../assets/console/brand-mark.png" alt=""/>
+      <span>AgentKey</span>
+    </div>
+    <nav class="primary-nav">
+      <button class="nav-item" type="button"><img src="../assets/console/nav-dashboard.svg" alt=""/><span>Dashboard</span></button>
+      <button class="nav-item" type="button"><img src="../assets/console/nav-get-started.svg" alt=""/><span>Get Started</span><span class="new-badge">NEW</span></button>
+      <button class="nav-item" type="button"><img src="../assets/console/nav-marketplace.svg" alt=""/><span>Marketplace</span></button>
+      <button class="nav-item" type="button"><img src="../assets/console/nav-credits.svg" alt=""/><span>Credits</span></button>
+      <button class="nav-item is-active" type="button" aria-current="page"><img src="../assets/console/nav-affiliate.svg" alt=""/><span>Affiliate</span></button>
+      <button class="nav-item" type="button"><img src="../assets/console/nav-call-logs.svg" alt=""/><span>Call Logs</span></button>
+      <button class="nav-item" type="button"><img src="../assets/console/nav-api-keys.svg" alt=""/><span>API Keys</span></button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="legal-links">
+        <button type="button">Terms of Service</button>
+        <button type="button">Privacy Policy</button>
+      </div>
+      <section class="help-links" aria-labelledby="help-heading">
+        <p id="help-heading">NEED MORE HELP?</p>
+        <button type="button"><img src="../assets/console/help-x.svg" alt=""/>Twitter / X<img class="external" src="../assets/console/external-arrow.svg" alt=""/></button>
+        <button type="button"><img src="../assets/console/help-github.svg" alt=""/>GitHub<img class="external" src="../assets/console/external-arrow.svg" alt=""/></button>
+        <button type="button"><img src="../assets/console/help-telegram.svg" alt=""/>Telegram<img class="external" src="../assets/console/external-arrow.svg" alt=""/></button>
+      </section>
+      <section class="status" aria-label="System status">
+        <p>STATUS</p>
+        <div><span class="status-dot"></span>All systems operational</div>
+      </section>
+    </div>
+  </aside>
+
+  <main class="main-panel">
+    <header class="topbar">
+      <div class="breadcrumb"><span>Account</span><span>/</span><strong>Affiliate</strong></div>
+      <div class="topbar-actions">
+        <button class="language-button" type="button">EN <img src="../assets/console/chevron-language.svg" alt="" aria-hidden="true"/></button>
+        <div class="account-upgrade-group">
+          <button class="account-button" type="button">
+            <img class="avatar" src="../assets/console/avatar.jpg" alt="" aria-hidden="true"/>
+            <span>a•••@example.com</span>
+            <img src="../assets/console/chevron-account.svg" alt="" aria-hidden="true"/>
+          </button>
+          <button class="upgrade-button" type="button">Upgrade</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="content-scroll">
+      <div class="dash aff">
+
+        <!-- ═══ Not an affiliate yet: an invitation ═══════════════ -->
+        <section class="aff-state" data-panel="apply" aria-labelledby="h-apply" hidden>
+          <div class="dash-head">
+            <div>
+              <h1 id="h-apply">Affiliate</h1>
+            </div>
+          </div>
+
+          <div class="card inv">
+            <div class="inv-copy">
+              <h2>Earn up to <span class="hot">25%</span> on every builder you&nbsp;bring.</h2>
+              <p>For 6 months per customer, paid monthly.</p>
+              <div class="inv-actions">
+                <button type="button" class="upgrade-cta inv-cta" data-apply-open aria-haspopup="dialog">Apply to the program <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                <a class="text-link" href="../affiliate/index.html" target="_blank" rel="noopener">How it works <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              </div>
+            </div>
+            <figure class="inv-vis" aria-hidden="true">
+              <ul class="inv-fan">
+                <li style="--k:-2"><img src="../assets/people/youtube-creator.jpg" alt=""/><svg class="inv-badge"><use href="#p-youtube"/></svg></li>
+                <li style="--k:-1"><img src="../assets/people/newsletter-writer.jpg" alt=""/><svg class="inv-badge"><use href="#p-substack"/></svg></li>
+                <li style="--k:0"><img src="../assets/people/x-builder.jpg" alt=""/><svg class="inv-badge"><use href="#p-x"/></svg></li>
+                <li style="--k:1"><img src="../assets/people/community-host.jpg" alt=""/><svg class="inv-badge"><use href="#p-discord"/></svg></li>
+                <li style="--k:2"><img src="../assets/people/oss-maintainer.jpg" alt=""/><svg class="inv-badge"><use href="#p-github"/></svg></li>
+              </ul>
+              <ol class="inv-stairs">
+                <li style="--lv:1"><b>10%</b><i><span>1–50</span></i></li>
+                <li style="--lv:2"><b>15%</b><i><span>51–200</span></i></li>
+                <li style="--lv:3"><b>20%</b><i><span>201–400</span></i></li>
+                <li style="--lv:4"><b>25%</b><i><span>401+</span></i></li>
+              </ol>
+            </figure>
+          </div>
+
+          <ol class="card inv-steps">
+            <li><span class="st-n">1</span><div><strong>Apply</strong></div></li>
+            <li><span class="st-n">2</span><div><strong>Get your link</strong></div></li>
+            <li><span class="st-n">3</span><div><strong>Share and earn</strong></div></li>
+          </ol>
+        </section>
+
+        <!-- ═══ Application in review ═════════════════════════ -->
+        <section class="aff-state" data-panel="review" aria-labelledby="h-review" hidden>
+          <div class="dash-head">
+            <div>
+              <h1 id="h-review" tabindex="-1">Affiliate</h1>
+            </div>
+          </div>
+
+          <div class="card rv-card">
+            <div class="rv-top">
+              <span class="rv-ic"><svg class="i"><use href="#i-clock"/></svg></span>
+              <div>
+                <h2>We’re reviewing your application</h2>
+                <p>We’ll email <b data-email>a•••@example.com</b> with a decision.</p>
+              </div>
+            </div>
+            <ol class="rv-track" aria-label="Application progress">
+              <li class="is-done"><i aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></i><strong>Submitted</strong><span data-submitted>Dec 8, 2026</span></li>
+              <li class="is-now" aria-current="step"><i aria-hidden="true"></i><strong>In review</strong></li>
+              <li><i aria-hidden="true"></i><strong>Approved</strong></li>
+            </ol>
+          </div>
+
+          <div class="card rv-get">
+            <h2 class="card-title">Once approved</h2>
+            <div class="rv-get-grid">
+              <div class="rv-link-box">
+                <p class="mini-label">Your referral link</p>
+                <div class="pv-link">
+                  <span class="pv-mark"><svg viewBox="0 0 291 417"><use href="#ak-mark"/></svg></span>
+                  <code>agentkey.app/@<b data-handle-text>agentlab</b></code>
+                  <span class="pv-lock"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Unlocks on approval</span>
+                </div>
+              </div>
+              <div class="rv-fact"><p class="mini-label">Your rate</p><b>10%</b><span>Up to 25%</span></div>
+              <div class="rv-fact"><p class="mini-label">Payouts</p><b>Monthly</b><span>Claim from $10</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══ Approved: one layout for every approved state ═══ -->
+        <section class="aff-state" data-panel="approved" aria-labelledby="h-approved" hidden>
+          <div class="dash-head">
+            <div>
+              <h1 id="h-approved">Affiliate</h1>
+            </div>
+            <a class="text-link" href="../affiliate/index.html" target="_blank" rel="noopener">Program details <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          </div>
+
+          <!-- 1. The link. One control in two states: choose a handle (once), then the locked link with Copy. -->
+          <form class="card lk" data-hc novalidate>
+            <label class="lk-lead" for="hc-input" data-lk-lead>Choose your handle — once confirmed, it can’t be changed.</label>
+            <div class="lk-row">
+              <div class="hc-field" data-hc-edit>
+                <span class="hc-pre" aria-hidden="true">agentkey.app/@</span>
+                <input id="hc-input" name="handle" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="24" aria-describedby="hc-rule hc-status"/>
+              </div>
+              <div class="hc-field is-locked" data-link aria-labelledby="lk-locked-label" hidden><span class="hc-pre">agentkey.app/@</span><b class="lk-h" data-link-h>agentlab</b><svg class="i lk-lock" aria-hidden="true"><use href="#i-lock"/></svg></div>
+              <p class="hc-meta" data-hc-meta>
+                <span class="hc-rule" id="hc-rule"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>3–24 chars · letters, numbers, dashes</span>
+                <span class="hc-status" id="hc-status" data-hc-status aria-live="polite"></span>
+              </p>
+              <button type="submit" class="ink-btn lk-btn" data-hc-btn>
+                <svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span data-hc-label>Claim &amp; copy link</span>
+              </button>
+              <button type="button" class="ink-btn lk-btn copy-btn" data-copy hidden>
+                <svg class="i i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="i i-check" aria-hidden="true"><use href="#i-check"/></svg><span data-copy-label>Copy link</span>
+              </button>
+            </div>
+            <span id="lk-locked-label" hidden>Your referral link</span>
+          </form>
+
+          <!-- 2. Where to share it: open while there are no referrals, folded once there are -->
+          <details class="card ideas" data-ideas>
+            <summary aria-expanded="false">
+              <span class="id-title">Where to share it</span>
+              <span class="id-icons" aria-hidden="true"><svg><use href="#p-youtube"/></svg><svg><use href="#p-x"/></svg><svg><use href="#p-github"/></svg></span>
+              <svg class="i id-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </summary>
+            <div class="id-grid">
+              <article class="idc">
+                <p class="idc-h"><svg class="idc-logo"><use href="#p-youtube"/></svg>Video description</p>
+                <div class="mock yt">
+                  <p class="yt-meta">Description</p>
+                  <p>Giving my agent live web search in ten minutes.</p>
+                  <p class="yt-links">Tools I used<br/>AgentKey: <span class="yt-a" data-link-short>agentkey.app/@agentlab</span></p>
+                </div>
+              </article>
+              <article class="idc">
+                <p class="idc-h"><svg class="idc-logo"><use href="#p-x"/></svg>A post</p>
+                <div class="mock xp">
+                  <p class="xp-who"><span class="xp-av" aria-hidden="true"><svg class="i"><use href="#i-user"/></svg></span><span><b>You</b> <small>@you · now</small></span></p>
+                  <p>My agent now reads the live web, markets and GitHub. One key for all of it.</p>
+                  <div class="xp-card"><span class="xp-mark"><svg viewBox="0 0 291 417"><use href="#ak-mark"/></svg></span><span><b>AgentKey</b><small>agentkey.app</small></span></div>
+                </div>
+              </article>
+              <article class="idc">
+                <p class="idc-h"><svg class="idc-logo"><use href="#p-github"/></svg>README</p>
+                <div class="mock gh">
+                  <p class="gh-h">## Setup</p>
+                  <span class="gh-badge"><span>live data</span><span>AgentKey</span></span>
+                  <code>export AGENTKEY_API_KEY=…</code>
+                </div>
+              </article>
+            </div>
+          </details>
+
+          <!-- 3. Referrals: the three counts from the live Console -->
+          <section class="stats" aria-label="Referrals">
+            <div class="card st-card"><h2>Registrations</h2><b data-st="signups">0</b><p>Signed up via your link</p></div>
+            <div class="card st-card"><h2>Active users</h2><b data-st="active">0</b><p>AgentKey installed on agent + 1 successful API call</p></div>
+            <div class="card st-card is-pay"><h2>Paying users</h2><b data-st="paying">0</b><p>Eligible payment → commission starts</p></div>
+          </section>
+
+          <!-- 4. Money and rate -->
+          <div class="top-grid">
+            <div class="card claim-card">
+              <div class="claim-head">
+                <h2 class="card-title" id="claim-title">Available to claim</h2>
+                <span class="tip">
+                  <button type="button" class="tip-btn" aria-describedby="tip-pay" aria-label="How payouts work" data-tip-btn><svg class="i" aria-hidden="true"><use href="#i-help"/></svg></button>
+                  <span class="tip-box" role="tooltip" id="tip-pay">
+                    <b>How payouts work</b>
+                    <span>1. Commission is held 30 days, then available.</span>
+                    <span>2. Claim from $10. Paid monthly in USDT.</span>
+                    <span>3. One claim at a time. Refunds don’t count.</span>
+                  </span>
+                </span>
+              </div>
+              <div class="claim-line">
+                <p class="claim-amt" data-claim-amt>$0.00</p>
+                <button type="button" class="upgrade-cta claim-btn" data-claim aria-describedby="claim-note"><span data-claim-label>Claim</span></button>
+              </div>
+              <p class="claim-note" id="claim-note" data-claim-note tabindex="-1"></p>
+              <div class="pipe" aria-hidden="true">
+                <i class="p-obs" data-pipe="obs"></i><i class="p-av" data-pipe="avail"></i><i class="p-proc" data-pipe="proc"></i><i class="p-paid" data-pipe="paid"></i>
+              </div>
+              <dl class="pipe-legend">
+                <div class="lg-obs"><dt>In observation</dt><dd data-v="obs">$0.00</dd><dd class="sub" data-v="next"></dd></div>
+                <div class="lg-av"><dt>Available</dt><dd data-v="avail">$0.00</dd></div>
+                <div class="lg-proc" data-lg-proc hidden><dt>On its way</dt><dd data-v="proc">$0.00</dd></div>
+                <div class="lg-paid"><dt>Paid</dt><dd data-v="paid">$0.00</dd></div>
+              </dl>
+              <div class="wallet-row">
+                <svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg>
+                <span class="wr-label">Payout wallet</span>
+                <span class="wr-val" data-wallet-val></span>
+                <button type="button" class="cl-link wr-btn" data-wallet-open></button>
+              </div>
+            </div>
+            <div class="card tier-card" data-tier-card></div>
+          </div>
+
+          <!-- 5. Activity -->
+          <div class="mid-grid">
+            <section class="card aff-chart" aria-labelledby="h-chart">
+              <div class="list-head"><h2 class="card-title" id="h-chart">Commission earned</h2><span class="list-meta" data-chart-total></span></div>
+              <div class="aff-chart-wrap" data-chart>
+                <div class="aff-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="aff-bars" data-chart-bars role="list" aria-label="Commission earned per month, last 6 months"></div>
+                <p class="chart-empty" data-chart-empty hidden>$0.00 so far</p>
+                <div class="chart-tip aff-tip" data-chart-tip hidden><span data-tip-v></span><p data-tip-m></p></div>
+              </div>
+            </section>
+          </div>
+
+          <section class="card calls-card" aria-labelledby="h-customers">
+            <div class="calls-head"><span id="h-customers">Recent customers</span><span class="list-meta" data-ref-meta></span></div>
+            <div class="table-scroll" data-ref-table>
+              <div class="calls-row calls-row-head ref-row" role="row">
+                <span role="columnheader">Customer</span>
+                <span role="columnheader">First payment</span>
+                <span role="columnheader">6-month window</span>
+                <span role="columnheader" class="num">Revenue</span>
+                <span role="columnheader" class="num">Commission</span>
+                <span role="columnheader">Status</span>
+              </div>
+              <div data-ref-body></div>
+            </div>
+            <p class="table-empty" data-ref-empty hidden>No paying customers yet.</p>
+          </section>
+
+          <section class="card calls-card" aria-labelledby="h-payouts">
+            <div class="calls-head"><span id="h-payouts">Payouts</span></div>
+            <div class="table-scroll" data-pay-table>
+              <div class="calls-row calls-row-head pay-row" role="row">
+                <span role="columnheader">Requested</span>
+                <span role="columnheader" class="num">Amount</span>
+                <span role="columnheader">Sent to</span>
+                <span role="columnheader">Status</span>
+              </div>
+              <div data-pay-body></div>
+            </div>
+            <p class="table-empty" data-pay-empty hidden>No payouts yet.</p>
+          </section>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- State switcher for reviewing the page. Appears only with ?panel=1 in the URL; not part of the product UI. -->
+    <div class="state-bar" role="group" aria-label="View page as" data-state-bar hidden>
+      <div class="sb-seg" role="radiogroup" aria-label="Page state">
+        <button type="button" role="radio" data-state-btn="apply">Not applied</button>
+        <button type="button" role="radio" data-state-btn="review">In review</button>
+        <button type="button" role="radio" data-state-btn="empty">Approved</button>
+        <button type="button" role="radio" data-state-btn="active">Active</button>
+      </div>
+      <div class="sb-seg" role="radiogroup" aria-label="Numbers">
+        <button type="button" role="radio" data-data-btn="">Typical</button>
+        <button type="button" role="radio" data-data-btn="low">Under $10</button>
+        <button type="button" role="radio" data-data-btn="edge">Large</button>
+      </div>
+      <div class="sb-seg" role="radiogroup" aria-label="Payout">
+        <button type="button" role="radio" data-pay-btn="none">First claim</button>
+        <button type="button" role="radio" data-pay-btn="saved">Wallet saved</button>
+        <button type="button" role="radio" data-pay-btn="proc">On its way</button>
+        <button type="button" role="radio" data-pay-btn="paid">Paid</button>
+      </div>
+      <div class="sb-seg" role="radiogroup" aria-label="Handle">
+        <button type="button" role="radio" data-handle-btn="unset">Handle unclaimed</button>
+        <button type="button" role="radio" data-handle-btn="set">Claimed</button>
+      </div>
+    </div>
+
+    <button class="chat-button" type="button" aria-label="Chat with support"><img src="../assets/console/chat-bubble.svg" alt=""/></button>
+    <div class="notice" role="status" aria-live="polite" data-notice></div>
+  </main>
+</div>
+
+<!-- Application dialog. Same fields, rules and copy as the form on affiliate/apply/index.html (rules mirrored in console-affiliate.js). -->
+<div class="modal-layer" data-apply-layer hidden>
+  <div class="modal ap-modal" role="dialog" aria-modal="true" aria-labelledby="ap-title">
+    <div class="ap-head">
+      <h2 id="ap-title">Apply to the program</h2>
+    </div>
+    <form class="apply-form ap-form" data-apply-form novalidate>
+      <div class="ap-body">
+        <label class="af-field">
+          <span class="af-label">Name</span>
+          <input type="text" name="name" autocomplete="name" placeholder="Full name" required/>
+          <em class="af-err" aria-live="polite"></em>
+        </label>
+        <label class="af-field">
+          <span class="af-label">Email</span>
+          <input type="email" name="email" autocomplete="email" placeholder="you@company.com" required data-account-email/>
+          <em class="af-err" aria-live="polite"></em>
+        </label>
+        <label class="af-field">
+          <span class="af-label">Promotion channel link</span>
+          <input type="url" name="channel" inputmode="url" placeholder="https://youtube.com/@you" required/>
+          <em class="af-err" aria-live="polite"></em>
+        </label>
+        <label class="af-field">
+          <span class="af-label">How do you plan to promote AgentKey?</span>
+          <textarea name="plan" rows="5" maxlength="600" required></textarea>
+          <span class="af-meta"><em class="af-err" aria-live="polite"></em><span class="af-count" data-count-plan>0 / 600</span></span>
+        </label>
+      </div>
+      <div class="ap-foot">
+        <p class="ap-fail" data-apply-fail role="alert" hidden></p>
+        <button type="submit" class="upgrade-cta ap-submit" data-apply-submit>
+          <span data-apply-label>Submit application</span>
+          <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </button>
+      </div>
+    </form>
+    <button type="button" class="modal-x" data-apply-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+</div>
+
+<!-- Claim dialog. Same pattern as the application dialog: focus, Tab loop, Esc / backdrop close, bottom sheet on phones. -->
+<div class="modal-layer" data-cl-layer hidden>
+  <div class="modal ap-modal cl-modal" role="dialog" aria-modal="true" aria-labelledby="cl-title">
+    <div class="ap-head">
+      <h2 id="cl-title" data-cl-title>Claim commission</h2>
+    </div>
+    <form class="ap-form cl-form" data-cl-form novalidate>
+      <div class="ap-body">
+        <div class="cl-amt" data-cl-amt-row><span>Amount</span><b data-cl-amt>$0.00</b></div>
+
+        <div class="cl-saved" data-cl-saved>
+          <div class="cl-row-head"><span class="af-label">Pay to</span><button type="button" class="cl-link" data-cl-change aria-label="Change payout wallet">Change</button></div>
+          <div class="cl-wallet">
+            <span class="cl-wallet-logo" data-cl-saved-logo></span>
+            <span class="cl-wallet-net" data-cl-saved-net></span>
+            <code data-cl-saved-addr></code>
+            <button type="button" class="cl-link cl-reveal" data-cl-reveal aria-pressed="false" aria-label="Show full address">Show</button>
+          </div>
+        </div>
+
+        <div class="cl-edit" data-cl-edit>
+          <div class="cl-row-head" data-cl-edit-head><span class="af-label">New payout wallet</span><button type="button" class="cl-link" data-cl-cancel>Keep saved wallet</button></div>
+          <div class="af-field cl-nets">
+            <span class="af-label" id="cl-net-label">Network</span>
+            <div class="dd" data-dd>
+              <button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="cl-net-label cl-net-val" data-dd-btn>
+                <span class="dd-val" id="cl-net-val" data-dd-val></span>
+                <svg class="i dd-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              </button>
+              <ul class="dd-list" role="listbox" tabindex="-1" aria-labelledby="cl-net-label" data-dd-list hidden></ul>
+            </div>
+            <em class="af-err" aria-live="polite"></em>
+          </div>
+          <label class="af-field">
+            <span class="af-label">USDT address</span>
+            <input type="text" name="addr" class="cl-addr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Choose a network first"/>
+            <em class="af-err" aria-live="polite"></em>
+          </label>
+          <label class="af-field">
+            <span class="af-label">Confirm address</span>
+            <input type="text" name="addr2" class="cl-addr" autocomplete="off" autocapitalize="off" spellcheck="false"/>
+            <em class="af-err" aria-live="polite"></em>
+          </label>
+          <p class="cl-warn"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span>USDT on this network only. A wrong address can’t be recovered.</span></p>
+        </div>
+      </div>
+      <div class="ap-foot">
+        <p class="ap-fail" data-cl-fail role="alert" hidden></p>
+        <button type="submit" class="upgrade-cta ap-submit" data-cl-submit><span data-cl-label>Claim</span></button>
+        <p class="af-legal" data-cl-legal hidden></p>
+      </div>
+    </form>
+    <button type="button" class="modal-x" data-cl-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+</div>
+
+<script src="../assets/js/console-affiliate.js"></script>
+</body>
+</html>
